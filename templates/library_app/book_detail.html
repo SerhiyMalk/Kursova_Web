@@ -1,0 +1,30 @@
+<div class="mt-6 p-4 bg-white shadow rounded-lg">
+    <h3 class="text-lg font-semibold mb-4">Моя полиця</h3>
+    
+    {% if user.is_authenticated %}
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            
+            <div>
+                <label for="id_status" class="block mb-2 text-sm font-medium text-gray-900">Статус читання:</label>
+                {{ form.status }}
+            </div>
+
+            <div class="flex gap-2">
+                <button type="submit" name="update_shelf" class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-2.5">
+                    {% if shelf_item %} Оновити статус {% else %} Додати на полицю {% endif %}
+                </button>
+
+                {% if shelf_item %}
+                    <button type="submit" name="remove_from_shelf" class="text-red-600 border border-red-600 hover:bg-red-50 font-medium rounded-lg text-sm px-5 py-2.5">
+                        Видалити
+                    </button>
+                {% endif %}
+            </div>
+        </form>
+    {% else %}
+        <p class="text-gray-600 text-sm">
+            <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Увійдіть</a>, щоб додати книгу на свою полицю.
+        </p>
+    {% endif %}
+</div>

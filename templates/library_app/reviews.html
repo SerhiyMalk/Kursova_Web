@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-10 max-w-4xl">
+    <!-- Шапка з назвою книги -->
+    <div class="mb-10 text-center">
+        <h1 class="text-4xl font-serif font-bold text-gray-900 mb-2">Відгуки на книгу</h1>
+        <h2 class="text-2xl font-serif italic text-indigo-700">{{ book.title }}</h2>
+        <p class="text-gray-600 font-sans mt-2">Автор: {{ book.author }}</p>
+    </div>
+
+    <!-- Форма додавання коментаря -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-10">
+        <h3 class="text-xl font-serif font-bold text-gray-800 mb-4">Залишити свій відгук</h3>
+        <form method="POST" action="{% url 'book_reviews' book.id %}">
+            {% csrf_token %}
+            <textarea name="text" rows="4" required placeholder="Поділіться своїми враженнями від книги..." 
+                class="w-full font-sans text-gray-700 border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-4"></textarea>
+            
+            <div class="flex justify-end space-x-4">
+                <a href="{% url 'my_shelf' %}" class="px-6 py-2 text-gray-600 font-sans hover:text-gray-900 transition-colors">Скасувати</a>
+                <button type="submit" class="px-6 py-2 bg-indigo-600 text-white font-sans font-medium rounded-lg hover:bg-indigo-700 transition-colors">
+                    Опублікувати відгук
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Список коментарів -->
+    <div>
+        <h3 class="text-2xl font-serif font-bold text-gray-800 mb-6 border-b-2 border-gray-100 pb-2">Відгуки читачів</h3>
+        
+        <div class="space-y-6">
+            {% for comment in comments %}
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-100">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="font-sans font-semibold text-gray-800">Анонімний читач</span>
+                </div>
+                <p class="text-gray-700 font-sans leading-relaxed">{{ comment.content }}</p>
+            </div>
+            {% empty %}
+            <p class="text-gray-500 font-sans italic text-center py-6">Поки що немає відгуків. Будьте першим!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
